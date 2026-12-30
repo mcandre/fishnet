@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>fishnet: Guide</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Play:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="pastel.css">
+    <link rel="stylesheet" href="icons.css">
+</head>
+<body>
+    <div class="page-shell">
+        <aside id="toc-sidebar" class="toc-sidebar collapse">
+            <button class="sidebar-close" type="button" data-bs-toggle="collapse" data-bs-target="#toc-sidebar" aria-expanded="true" aria-controls="toc-sidebar" aria-label="Close Table of Contents">
+                <i class="bi bi-x"></i>
+            </button>
+            <div class="toc-sidebar-scrollbox">
+                <ul class="m-0" data-toc></ul>
+            </div>
+        </aside>
+        <div class="page-main">
+            <button class="sidebar-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#toc-sidebar" aria-expanded="false" aria-controls="toc-sidebar" aria-label="Toggle Table of Contents">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="px-4 pt-4">
+                <div class="text-center">
+                    <h1 id="logo"><a class="btn btn-lg border-0 btn-outline-warning btn-no-hover" href="./">fishnet</a></h1>
+                    <p>
+                        <a href="install.html" class="me-2 text-nowrap"><i class="bi bi-lightning-charge me-1"></i>Install</a>
+                        <a href="guide.html" class="me-2 text-nowrap"><i class="bi bi-map-fill me-1"></i>Guide</a>
+                        <a href="https://github.com/mcandre/fishnet" class="me-2 text-nowrap"><i class="bi bi-github me-1"></i>GitHub</a>
+                    </p>
+                    <p><em>Jellyfin normalizer</em></p>
+                </div>
+            </div>
+            <div class="px-4 pt-2">
+                <div class="mx-auto w-75">
+                    <h1 id="guide"><a class="header-anchor" href="#guide">Guide</a></h1>
+                    <p>How to use fishnet.</p>
+                    <p><a href="mandoc/fishnet.html" target="_blank" rel="noopener noreferrer"><i class="bi bi-journal-text me-1"></i>man page</a></p>
+                    <h1 id="about"><a class="header-anchor" href="#about">About</a></h1>
+                    <div class="alert alert-warning" role="alert">
+                        <p><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Warning</strong></p>
+                        <p>jellyfin recursively modifies file medatada including users, groups, and modes.</p>
+                        <p>Review configured file paths prior to each <code>fishnet</code> run.</p>
+                    </div>
+                    <p>fishnet resolves several low level quirks for Jellyfin media.</p>
+                    <p>This helps to work around low level Jellyfin glitches, such as NFO metadata file generation. Especially when the Jellyfin service runs as a different UNIX user account than the account adding videos.</p>
+                    <h1 id="example"><a class="header-anchor" href="#example">Example</a></h1>
+                    <p>You are a sponge just looking for the sports channel. Let's normalize your libraries in zsh.</p>
+                    <h2 id="FISHNET_JELLYFIN_HOME"><a class="header-anchor" href="#FISHNET_JELLYFIN_HOME">FISHNET_JELLYFIN_HOME</a></h2>
+                    <p>Populate the <code>FISHNET_JELLYFIN_HOME</code> environment variable with a directory root for your Jellyfin libraries.</p>
+                    <pre>% echo 'export FISHNET_JELLYFIN_HOME="$HOME/jellyfin/libraries"' &gt;&gt;~/.zshrc
+% exec zsh</pre>
+                    Run:
+                    <pre>fishnet</pre>
+                    <p>Optionally, temporarily override <code>FISHNET_JELLYFIN_HOME</code> for an ad hoc directory root.</p>
+                    <pre>FISHNET_JELLYFIN_HOME=~/jellyfin/libraries/footie fishnet</pre>
+                    <h1 id="debrief"><a class="header-anchor" href="#debrief">Debrief</a></h1>
+                    <p>What have we accomplished so far?</p>
+                    <ul>
+                        <li>Configure a Jellyfin home directory root.</li>
+                        <li>Override Jellyfin home directory.</li>
+                        <li>Normalize Jellyfin media.</li>
+                    </ul>
+                    <p>fishnet is REPL agnostic, able to run from various and sundry shells. As long as bash is installed.</p>
+                </div>
+            </div>
+            <footer id="footer" class="p-4 text-center mt-auto">
+                <p>
+                    <a href="https://bsky.app/profile/n4j33m.bsky.social"  data-bs-toggle="tooltip" data-bs-placement="top" title="Bluesky"><i class="bi bi-bluesky fs-4 me-1"></i></a>
+                    <a href="https://www.qrzcq.com/call/N4JMA" data-bs-toggle="tooltip" data-bs-placement="top" title="Ham"><i class="bi bi-broadcast fs-4"></i></a>
+                </p>
+                <p class="fst-italic">
+                    Copyright (c) Andrew Pennebaker. All rights reserved.
+                </p>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.toc@0.4.0/jquery.toc.min.js"></script>
+    <script src="toc.js"></script>
+    <script src="clipboard.js"></script>
+</body>
+</html>

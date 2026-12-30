@@ -1,0 +1,40 @@
+.Dd December 29, 2026
+.Dt FISHNET 1
+.Os
+.Sh NAME
+.Nm fishnet
+.Nd Jellyfin normalizer
+.Sh SYNOPSIS
+.Nm
+[OPTIONS]
+.Sh DESCRIPTION
+.Nm
+normalizes multimedia directories for Jellyfin.
+.Sh OPTIONS
+.Fl -h
+.Pp
+Show usage menu.
+.Pp
+.Fl -v
+.Pp
+Show version banner.
+.Sh ENVIRONMENT
+.Ar FISHNET_JELLYFIN_HOME
+.Pp
+Directory path to Jellyfin media (required, nonblank).
+.Sh EXAMPLES
+.Bd -literal
+% echo 'export FISHNET_JELLYFIN_HOME="$HOME/jellyfin/libraries"' >>~/.zshrc
+% exec zsh
+% fishnet
+
+% FISHNET_JELLYFIN_HOME=~/jellyfin/libraries/footie fishnet
+.Ed
+.Sh EXIT STATUS
+.Xr style(9)
+.Sh BUGS
+.Lk https://github.com/mcandre/fishnet/issues "GitHub Issues"
+.Sh AUTHORS
+Andrew Pennebaker <n4jm4@pm.me>
+.Sh WWW
+.Lk https://mcandre.github.io/fishnet/ "Homepage"
