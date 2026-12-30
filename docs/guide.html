@@ -45,19 +45,25 @@
                     <p>How to use fishnet.</p>
                     <p><a href="mandoc/fishnet.html" target="_blank" rel="noopener noreferrer"><i class="bi bi-journal-text me-1"></i>man page</a></p>
                     <h1 id="about"><a class="header-anchor" href="#about">About</a></h1>
-                    <div class="alert alert-warning" role="alert">
-                        <p><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Warning</strong></p>
-                        <p>jellyfin recursively modifies file medatada including users, groups, and modes.</p>
-                        <p>Review configured file paths prior to each <code>fishnet</code> run.</p>
-                    </div>
                     <p>fishnet resolves several low level quirks for Jellyfin media.</p>
                     <p>This helps to work around low level Jellyfin glitches, such as NFO metadata file generation. Especially when the Jellyfin service runs as a different UNIX user account than the account adding videos.</p>
+                    <h2 id="features"><a class="header-anchor" href="#features">Features</a></h2>
+                    <ul>
+                        <li>Recurses over directories</li>
+                        <li>Fixes path ownership</li>
+                        <li>Fixes path chmod permissions</li>
+                    </ul>
                     <h1 id="example"><a class="header-anchor" href="#example">Example</a></h1>
                     <p>You are a sponge just looking for the sports channel. Let's normalize your libraries in zsh.</p>
                     <h2 id="FISHNET_JELLYFIN_HOME"><a class="header-anchor" href="#FISHNET_JELLYFIN_HOME">FISHNET_JELLYFIN_HOME</a></h2>
                     <p>Populate the <code>FISHNET_JELLYFIN_HOME</code> environment variable with a directory root for your Jellyfin libraries.</p>
                     <pre>% echo 'export FISHNET_JELLYFIN_HOME="$HOME/jellyfin/libraries"' &gt;&gt;~/.zshrc
 % exec zsh</pre>
+                    <div class="alert alert-warning" role="alert">
+                        <p><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Warning</strong></p>
+                        <p>jellyfin recursively modifies file medatada including users, groups, and modes.</p>
+                        <p>Review configured file paths prior to each <code>fishnet</code> run.</p>
+                    </div>
                     Run:
                     <pre>fishnet</pre>
                     <p>Optionally, temporarily override <code>FISHNET_JELLYFIN_HOME</code> for an ad hoc directory root.</p>
@@ -70,6 +76,10 @@
                         <li>Normalize Jellyfin media.</li>
                     </ul>
                     <p>fishnet is REPL agnostic, able to run from various and sundry shells. As long as bash is installed.</p>
+                    <h1 id="tips"><a class="header-anchor" href="#tips"></h1>
+                    <p>Re-run refresh metadata in Scan for new and updated files and/or Search for missing metadata modes as needed.</p>
+                    <p>Ensure the jellyfin user is a member of a jellyfin group.</p>
+                    <p>Review Jellyfin logs to gather further troubleshooting details.</p>
                 </div>
             </div>
             <footer id="footer" class="p-4 text-center mt-auto">
