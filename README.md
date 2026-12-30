@@ -1,6 +1,6 @@
 # fishnet: Jellyfin normalizer
 
-[![License](https://badgen.net/static/license/BSD/ab2b29?icon=freebsd)](LICENSE.md) [![AI](https://badgen.net/static/ai/ChatGPT|hint?color=74aa9c&icon=google-gemini)](AI-DECLARATION.md)
+[![man page](https://badgen.net/static/man/page/yellow?icon=readthedocs)](https://mcandre.github.io/fishnet/mandoc/fishnet.html) [![License](https://badgen.net/static/license/BSD/ab2b29?icon=freebsd)](LICENSE.md) [![AI](https://badgen.net/static/ai/ChatGPT|hint?color=74aa9c&icon=google-gemini)](AI-DECLARATION.md)
 
 # SUMMARY
 
