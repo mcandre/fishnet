@@ -47,6 +47,11 @@
                     <h1 id="about"><a class="header-anchor" href="#about">About</a></h1>
                     <p>fishnet resolves several low level quirks for Jellyfin media.</p>
                     <p>This helps to work around low level Jellyfin glitches, such as NFO metadata file generation. Especially when the Jellyfin service runs as a different UNIX user account than the account adding videos.</p>
+                    <div class="alert alert-warning" role="alert">
+                        <p><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Warning</strong></p>
+                        <p>jellyfin recursively modifies file medatada including users, groups, and modes.</p>
+                        <p>Review configured file paths prior to each <code>fishnet</code> run.</p>
+                    </div>
                     <h2 id="features"><a class="header-anchor" href="#features">Features</a></h2>
                     <ul>
                         <li>Recurses over directories</li>
@@ -59,11 +64,6 @@
                     <p>Populate the <code>FISHNET_JELLYFIN_HOME</code> environment variable with a directory root for your Jellyfin libraries.</p>
                     <pre>% echo 'export FISHNET_JELLYFIN_HOME="$HOME/jellyfin/libraries"' &gt;&gt;~/.zshrc
 % exec zsh</pre>
-                    <div class="alert alert-warning" role="alert">
-                        <p><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Warning</strong></p>
-                        <p>jellyfin recursively modifies file medatada including users, groups, and modes.</p>
-                        <p>Review configured file paths prior to each <code>fishnet</code> run.</p>
-                    </div>
                     Run:
                     <pre>fishnet</pre>
                     <p>Optionally, temporarily override <code>FISHNET_JELLYFIN_HOME</code> for an ad hoc directory root.</p>
